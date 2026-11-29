@@ -11,6 +11,10 @@ jobs:
     name: Run API Tests
     runs-on: ubuntu-latest
 
+    permissions:
+      contents: read
+      packages: write
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -41,3 +45,19 @@ jobs:
           exit-code: "0"
           vuln-type: "os,library"
           severity: "UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL"
+
+      - name: Login to GitHub Container Registry
+        if: github.event_name == 'push'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push Docker image to GHCR
+        if: github.event_name == 'push'
+        run: |
+          docker tag opspulse-api:${{ github.sha }} ghcr.io/${{ github.repository_owner }}/opspulse-api:latest
+          docker tag opspulse-api:${{ github.sha }} ghcr.io/${{ github.repository_owner }}/opspulse-api:${{ github.sha }}
+          docker push ghcr.io/${{ github.repository_owner }}/opspulse-api:latest
+          docker push ghcr.io/${{ github.repository_owner }}/opspulse-api:${{ github.sha }}
