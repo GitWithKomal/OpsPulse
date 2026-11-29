@@ -29,6 +29,10 @@ jobs:
       - name: Build Docker image
         run: docker build -t opspulse-api:${{ github.sha }} .
 
+      - name: Verify installed Python package versions
+        run: |
+          docker run --rm opspulse-api:${{ github.sha }} python -m pip show msgpack setuptools urllib3
+
       - name: Scan Docker image with Trivy
         uses: aquasecurity/trivy-action@v0.36.0
         with:
