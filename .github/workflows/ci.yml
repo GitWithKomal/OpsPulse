@@ -57,7 +57,8 @@ jobs:
       - name: Push Docker image to GHCR
         if: github.event_name == 'push'
         run: |
-          docker tag opspulse-api:${{ github.sha }} ghcr.io/${{ github.repository_owner }}/opspulse-api:latest
-          docker tag opspulse-api:${{ github.sha }} ghcr.io/${{ github.repository_owner }}/opspulse-api:${{ github.sha }}
-          docker push ghcr.io/${{ github.repository_owner }}/opspulse-api:latest
-          docker push ghcr.io/${{ github.repository_owner }}/opspulse-api:${{ github.sha }}
+          IMAGE_NAME=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/opspulse-api
+          docker tag opspulse-api:${{ github.sha }} $IMAGE_NAME:latest
+          docker tag opspulse-api:${{ github.sha }} $IMAGE_NAME:${{ github.sha }}
+          docker push $IMAGE_NAME:latest
+          docker push $IMAGE_NAME:${{ github.sha }}
