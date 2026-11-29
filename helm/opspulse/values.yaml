@@ -2,7 +2,7 @@ replicaCount: 2
 
 image:
   repository: ghcr.io/gitwithkomal/opspulse-api
-  tag: "0a7a2f77e22c0359bd35d6921e91d2dc4384c937"
+  tag: "9a0367ce674b7b4c315bb2b7dfff095b9936fdde"
   pullPolicy: IfNotPresent
 
 service:
