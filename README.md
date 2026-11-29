@@ -240,6 +240,12 @@ The monitoring stack is managed through a separate Argo CD Application.
 
 This keeps application deployment and monitoring resources independently managed through GitOps.
 
+### Argo CD Applications
+
+Both the OpsPulse API and monitoring applications are synchronized and healthy in the local Kubernetes cluster.
+
+![Argo CD Applications](screenshots/argocd-applications.png)
+
 ## Monitoring with Prometheus and Grafana
 
 Prometheus and Grafana run inside the Kubernetes cluster in the `monitoring` namespace.
@@ -256,6 +262,12 @@ The monitoring configuration is stored in:
 
 `k8s/monitoring/prometheus-config.yaml`
 
+### Prometheus Metrics Collection
+
+Prometheus successfully scrapes the OpsPulse API metrics endpoint and tracks application request rates.
+
+![Prometheus Targets and Metrics](screenshots/prometheus-targets.png)
+
 ### Grafana
 
 Grafana uses the provisioned Prometheus data source to visualize application metrics.
@@ -266,6 +278,12 @@ The monitoring dashboard contains four panels:
 2. **API Response Latency (p95)** — measures the 95th-percentile response latency.
 3. **API Availability** — displays whether the Prometheus API target is reachable.
 4. **Total API Requests by Endpoint** — displays cumulative request counts.
+
+### Grafana Monitoring Dashboard
+
+The dashboard visualizes API request rate, p95 response latency, API availability, and total requests by endpoint.
+
+![OpsPulse Grafana Monitoring Dashboard](screenshots/grafana-dashboard_1.png)
 
 ### Example PromQL Queries
 
@@ -392,7 +410,12 @@ OpsPulse/
 │
 ├── argocd/
 │   └── opspulse-monitoring.yaml
-│
+|
+├── screenshots/
+│   ├── argocd-applications.png
+│   ├── grafana-dashboard_1.png
+│   └── prometheus-targets.png
+|
 ├── Dockerfile
 ├── requirements.txt
 ├── requirements-dev.txt
@@ -412,13 +435,6 @@ The following components have been deployed and verified:
 - Grafana successfully querying Prometheus.
 - Four monitoring dashboard panels created.
 - Application and monitoring Argo CD Applications reporting `Synced` and `Healthy`.
-
-## Future Improvements
-
-- Add automated Grafana dashboard provisioning through Git.
-- Add persistent storage for Prometheus metrics.
-- Add alert rules and notification integrations.
-- Add automated deployment evidence and monitoring screenshots.
 
 ---
 
