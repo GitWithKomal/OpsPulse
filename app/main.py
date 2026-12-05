@@ -8,7 +8,6 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# Enable Prometheus metrics collection
 Instrumentator().instrument(app).expose(app)
 
 
